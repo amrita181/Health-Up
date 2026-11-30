@@ -24,7 +24,7 @@ const CanvasViewer = () => {
 
   return (
     <div className='w-full h-96 bg-gray-700 rounded-lg cursor-grab active:cursor-grabbing'>
-      <Canvas camera={{ position: [0, 2, 5], fov: 50 }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 2, 5], fov: 50 }}>
         {" "}
         {/* Set initial camera position */}
         {/* Add some basic lighting */}
