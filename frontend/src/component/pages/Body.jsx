@@ -5,6 +5,15 @@ import PopupModal from "../PopupModal";
 // --- UserInfo import is GONE ---
 import axios from "axios";
 
+// Converts the server time (UTC text or number list) to local date and time
+const formatTime = (t) => {
+  if (!t) return "";
+  const d = Array.isArray(t)
+    ? new Date(Date.UTC(t[0], t[1] - 1, t[2], t[3] || 0, t[4] || 0, t[5] || 0))
+    : new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(t) ? t : t + "Z");
+  return isNaN(d) ? "" : d.toLocaleString();
+};
+
 function Body() {
   const [view, setView] = useState("main");
   const [selectedExercise, setSelectedExercise] = useState(null);
@@ -23,9 +32,9 @@ function Body() {
   const fetchHistory = useCallback(async () => {
     if (!userUID) return;
     try {
-      const res = await axios.get(`https://health-up-backend-fvot.onrender.com/history/${userUID}/`);
-      // setHistory(res.data.history);
-      // This is the NEW, FIXED line:
+      const res = await axios.get(
+        `https://health-up-backend-fvot.onrender.com/history/${userUID}/`
+      );
       setHistory(res.data);
     } catch (error) {
       console.error("Failed to fetch history:", error);
@@ -53,11 +62,13 @@ function Body() {
       body_part: selectedExercise.bodyPart,
       exercise: selectedExercise.label,
     };
-    // Note: Your backend (models.py) is already handling the timestamp automatically.
-    // No need to send it from the frontend.
+    // The backend sets the timestamp automatically.
 
     try {
-      await axios.post("https://health-up-backend-fvot.onrender.com/track-exercise/", payload);
+      await axios.post(
+        "https://health-up-backend-fvot.onrender.com/track-exercise/",
+        payload
+      );
       showPopup("Success!", "Exercise logged successfully.");
       setView("main");
       setSelectedExercise(null);
@@ -90,7 +101,7 @@ function Body() {
                     {history.map((item) => (
                       <li key={item.id}>
                         <span className='font-semibold'>
-                          {new Date(item.timestamp).toLocaleString()}:
+                          {formatTime(item.timestamp)}:
                         </span>{" "}
                         {item.body_part} - {item.exercise}
                       </li>
