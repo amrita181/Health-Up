@@ -1,9 +1,15 @@
 package healthbackend.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class ExerciseLogRequest {
 
+    @JsonProperty("user_id")
     private String userId;
+
+    @JsonProperty("body_part")
     private String bodyPart;
+
     private String exercise;
 
     public ExerciseLogRequest() {

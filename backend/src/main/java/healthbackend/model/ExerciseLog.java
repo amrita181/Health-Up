@@ -1,5 +1,6 @@
 package healthbackend.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -11,8 +12,10 @@ public class ExerciseLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonProperty("user_id")
     private String userId;
 
+    @JsonProperty("body_part")
     private String bodyPart;
 
     private String exercise;
